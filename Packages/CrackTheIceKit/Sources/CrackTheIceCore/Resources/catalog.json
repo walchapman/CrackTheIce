@@ -1,0 +1,200 @@
+{
+  "worlds": [
+    {
+      "id": "lake",
+      "name": "Frozen Lake",
+      "theme": "water",
+      "levels": [
+        {
+          "id": "lake-01",
+          "name": "First Steps",
+          "start": {"side": "bottom", "index": 0},
+          "exit": {"side": "top", "index": 2},
+          "rows": [
+            "111",
+            "111",
+            "111"
+          ]
+        },
+        {
+          "id": "lake-02",
+          "name": "Twice Over",
+          "start": {"side": "bottom", "index": 1},
+          "exit": {"side": "right", "index": 0},
+          "rows": [
+            "111",
+            "211",
+            "111"
+          ]
+        },
+        {
+          "id": "lake-03",
+          "name": "Round Trip",
+          "start": {"side": "bottom", "index": 0},
+          "exit": {"side": "bottom", "index": 1},
+          "rows": [
+            "1122",
+            "1111",
+            "2211"
+          ]
+        },
+        {
+          "id": "lake-04",
+          "name": "Thin Ice",
+          "start": {"side": "left", "index": 3},
+          "exit": {"side": "right", "index": 0},
+          "rows": [
+            "1112",
+            "2111",
+            "1121",
+            "1111"
+          ]
+        },
+        {
+          "id": "lake-05",
+          "name": "The Boulder",
+          "start": {"side": "bottom", "index": 1},
+          "exit": {"side": "top", "index": 2},
+          "rows": [
+            "2221",
+            "1#12",
+            "1111",
+            "1111"
+          ]
+        },
+        {
+          "id": "lake-06",
+          "name": "Ice Hole",
+          "start": {"side": "left", "index": 0},
+          "exit": {"side": "left", "index": 3},
+          "rows": [
+            "1111",
+            "22.1",
+            "1111",
+            "2111"
+          ]
+        },
+        {
+          "id": "lake-07",
+          "name": "Doorstep",
+          "start": {"side": "bottom", "index": 2},
+          "exit": {"side": "bottom", "index": 3},
+          "rows": [
+            "11121",
+            "11#11",
+            "11111",
+            "11122"
+          ]
+        },
+        {
+          "id": "lake-08",
+          "name": "Twin Stones",
+          "start": {"side": "left", "index": 4},
+          "exit": {"side": "top", "index": 0},
+          "rows": [
+            "22111",
+            "11212",
+            "1#1#1",
+            "11111",
+            "11111"
+          ]
+        },
+        {
+          "id": "lake-09",
+          "name": "Stepping Stones",
+          "start": {"side": "bottom", "index": 0},
+          "exit": {"side": "top", "index": 4},
+          "rows": [
+            "11112",
+            "1#111",
+            "11112",
+            "111#2",
+            "11112"
+          ]
+        },
+        {
+          "id": "lake-10",
+          "name": "Triple Threat",
+          "start": {"side": "top", "index": 2},
+          "exit": {"side": "bottom", "index": 2},
+          "rows": [
+            "11111",
+            "12112",
+            "21.11",
+            "21111",
+            "11321"
+          ]
+        },
+        {
+          "id": "lake-11",
+          "name": "Crosscurrents",
+          "start": {"side": "bottom", "index": 4},
+          "exit": {"side": "left", "index": 0},
+          "rows": [
+            "23111",
+            "122#1",
+            "1.211",
+            "11112",
+            "211.1",
+            "1#111"
+          ]
+        },
+        {
+          "id": "lake-12",
+          "name": "The Narrows",
+          "start": {"side": "left", "index": 0},
+          "exit": {"side": "right", "index": 4},
+          "rows": [
+            "112111",
+            "1#11.1",
+            "112112",
+            "1.11#1",
+            "111123"
+          ]
+        },
+        {
+          "id": "lake-13",
+          "name": "Long Way Round",
+          "start": {"side": "bottom", "index": 0},
+          "exit": {"side": "bottom", "index": 5},
+          "rows": [
+            "111211",
+            "111111",
+            "11##21",
+            "111111",
+            "1.11.1",
+            "112222"
+          ]
+        },
+        {
+          "id": "lake-14",
+          "name": "Riptide",
+          "start": {"side": "top", "index": 1},
+          "exit": {"side": "right", "index": 5},
+          "rows": [
+            "111111",
+            "1.11#1",
+            "111111",
+            "11#112",
+            "1#11.3",
+            "332112"
+          ]
+        },
+        {
+          "id": "lake-15",
+          "name": "Glacier's Heart",
+          "start": {"side": "left", "index": 2},
+          "exit": {"side": "left", "index": 3},
+          "rows": [
+            "111111",
+            "1#21.1",
+            "212211",
+            "211#12",
+            "2.1112",
+            "3211#1"
+          ]
+        }
+      ]
+    }
+  ]
+}

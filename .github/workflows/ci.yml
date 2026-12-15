@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  core:
+    name: Game rules (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.1
+    defaults:
+      run:
+        working-directory: Packages/CrackTheIceKit
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unit tests
+        run: swift test
+      - name: Every bundled level is solvable
+        run: swift run -c release cti validate
+
+  app:
+    name: App (macOS + iOS)
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode version
+        run: xcodebuild -version
+      - name: Build for macOS
+        run: >
+          xcodebuild build -project CrackTheIce.xcodeproj -scheme CrackTheIce
+          -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO
+      - name: Build for iOS Simulator
+        run: >
+          xcodebuild build -project CrackTheIce.xcodeproj -scheme CrackTheIce
+          -destination 'generic/platform=iOS Simulator' CODE_SIGNING_ALLOWED=NO
