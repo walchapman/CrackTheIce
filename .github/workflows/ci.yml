@@ -13,7 +13,7 @@ jobs:
       run:
         working-directory: Packages/CrackTheIceKit
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Unit tests
         run: swift test
       - name: Every bundled level is solvable
@@ -21,9 +21,9 @@ jobs:
 
   app:
     name: App (macOS + iOS)
-    runs-on: macos-15
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - name: Xcode version
         run: xcodebuild -version
       - name: Build for macOS
