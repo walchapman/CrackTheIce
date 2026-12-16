@@ -46,8 +46,12 @@ struct BoardView: View {
                     .onTapGesture { model.tap(p) }
                 }
 
-                DoorView(kind: .start(locked: game.location != .startDoor), theme: theme, size: side)
-                    .position(layout.center(of: level.startPosition))
+                // The start ledge vanishes once the bear steps off it.
+                if game.location == .startDoor {
+                    DoorView(kind: .start, theme: theme, size: side)
+                        .transition(.scale(scale: 0.5).combined(with: .opacity))
+                        .position(layout.center(of: level.startPosition))
+                }
 
                 DoorView(kind: .exit(open: game.isExitOpen), theme: theme, size: side)
                     .overlay {
@@ -234,27 +238,36 @@ private struct RockView: View {
     }
 }
 
-/// A soft pulsing outline that marks the squares the player can move to.
+/// A pulsing glow that marks the squares the player can move to.
 struct MoveHintGlow: View {
     let cornerRadius: CGFloat
     let color: Color
     @State private var bright = false
 
     var body: some View {
-        RoundedRectangle(cornerRadius: cornerRadius)
-            .strokeBorder(color.opacity(bright ? 0.95 : 0.45), lineWidth: 2.5)
-            .shadow(color: color.opacity(bright ? 0.9 : 0.4), radius: bright ? 8 : 4)
-            .allowsHitTesting(false)
-            .onAppear {
-                withAnimation(.easeInOut(duration: 0.9).repeatForever(autoreverses: true)) { bright = true }
-            }
+        ZStack {
+            RoundedRectangle(cornerRadius: cornerRadius)
+                .fill(color.opacity(bright ? 0.32 : 0.16))
+            RoundedRectangle(cornerRadius: cornerRadius)
+                .strokeBorder(color, lineWidth: 4)
+                .shadow(color: color, radius: bright ? 10 : 5)
+                .shadow(color: color.opacity(0.8), radius: bright ? 4 : 2)
+            RoundedRectangle(cornerRadius: cornerRadius)
+                .strokeBorder(.white.opacity(bright ? 0.95 : 0.6), lineWidth: 1.5)
+                .padding(1.5)
+        }
+        .opacity(bright ? 1 : 0.75)
+        .allowsHitTesting(false)
+        .onAppear {
+            withAnimation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true)) { bright = true }
+        }
     }
 }
 
 /// The start and exit points on the perimeter.
 struct DoorView: View {
     enum Kind: Equatable {
-        case start(locked: Bool)
+        case start
         case exit(open: Bool)
     }
 
@@ -284,7 +297,7 @@ struct DoorView: View {
 
     private var symbol: String {
         switch kind {
-        case .start(let locked): locked ? "lock.fill" : "flag.fill"
+        case .start: "flag.fill"
         case .exit(let open): open ? "star.fill" : "lock.fill"
         }
     }
@@ -298,7 +311,7 @@ struct DoorView: View {
 
     private var dimmed: Bool {
         switch kind {
-        case .start(let locked): locked
+        case .start: false
         case .exit(let open): !open
         }
     }

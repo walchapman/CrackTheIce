@@ -78,10 +78,29 @@ grouped into worlds. Each world has a colour theme (`water` and `lava` exist so 
 
 ### Level builder (in the app)
 
-Open **Level Builder** from the home screen. There you can paint tiles, place
-the start and exit, check that the level is solvable (and how many solutions
-it has), and playtest it. **Copy JSON** puts the level on the clipboard, ready
-to paste into `catalog.json`. Your work in progress is saved automatically.
+Open **Level Builder** from the home screen. It has two modes:
+
+- **Draw a Path:** pick a start on the edge of an empty grid and walk the
+  solution with the arrow keys, WASD or clicks. Every step adds 1 to a tile,
+  and walking off an edge places the exit. Undo with ⌘Z or Delete. Squares
+  you never touch become gaps or rocks. The result is always solvable,
+  because your walk is the solution.
+- **Edit Grid:** paint tiles (+1 / −1, a number, rock or gap) and place the
+  doors. The level is re-checked after every edit. If it can't be solved, the
+  builder explains why:
+  - **Checkerboard:** steps alternate between plain and shaded squares, so the
+    numbers on each colour must balance. The board shades the checkerboard and
+    tells you how much to add or remove.
+  - **Walled off:** tiles that rocks or gaps cut off from the start.
+  - **Dead ends:** a tile with only one neighbour that needs more steps than
+    that neighbour has.
+
+  It also suggests one- or two-tile changes that would make the level
+  solvable. Point at one to see the tiles; click it to apply.
+
+**Playtest** plays the current level. **Copy JSON** puts the level on the
+clipboard, ready to paste into `catalog.json`. Your work in progress is
+saved automatically.
 
 ### Level tool (command line)
 
